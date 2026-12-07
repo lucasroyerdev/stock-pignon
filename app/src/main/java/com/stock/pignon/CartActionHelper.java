@@ -31,6 +31,9 @@ public class CartActionHelper {
 
     private static final String TAG = "CartActionHelper";
 
+
+
+
     /**
      * Data structure for JSON and CSV
      */
@@ -63,7 +66,7 @@ public class CartActionHelper {
      * Handles checkout process: shows summary, saves to disk on confirmation
      * and redirects the user after a success message
      */
-    public static void validateCart(LinearLayout cartList, Context activity) {
+    public static void validateCart(LinearLayout cartList, Context activity, Stats poids) {
         List<CartItem> items = CartManager.getItems();
         if (items.isEmpty()) return;
 
@@ -91,7 +94,11 @@ public class CartActionHelper {
                 .setPositiveButton("Oui", (dialog, which) -> {
                     // Save to storage
                     saveCartToExternalFile(items);
+                    for ( CartItem item: items)
+                    {
+                        poids.AddWeight(item.getName(),item.getQuantity());
 
+                    }
                     // Clear current session
                     CartManager.clear();
                     CartViewHelper.updateCartView(cartList, activity);

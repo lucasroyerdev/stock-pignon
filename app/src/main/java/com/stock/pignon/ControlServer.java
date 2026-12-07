@@ -177,7 +177,7 @@ public class ControlServer extends NanoHTTPD {
 
         // Build table
         sb.append("<table id='table-").append(techId).append("'>");
-        sb.append("<tr><th>Image</th><th>Nom</th><th>Prix Min</th><th>Prix Max</th></tr>");
+        sb.append("<tr><th>Image</th><th>Nom</th><th>Prix Min</th><th>Prix Max</th><th>Poids</th></tr>");
 
         int rowIdx = 0;
         for (Item item : items) {
@@ -205,6 +205,7 @@ public class ControlServer extends NanoHTTPD {
                 "<td><input type='text' name='" + prefix + "|name' value=\"" + item.getName() + "\"></td>" +
                 "<td><input type='number' name='" + prefix + "|min' value='" + item.getMinPrice() + "'></td>" +
                 "<td><input type='number' name='" + prefix + "|max' value='" + item.getMaxPrice() + "'></td>" +
+                "<td><input type='number' name='" + prefix + "|max' value='" + item.getWeight() + "'></td>" +
                 // Retro JS compatibility
                 "<td><button type='button' class='btn-del' onclick='var r=this.parentNode.parentNode; r.parentNode.removeChild(r);'>×</button></td>" +
                 "</tr>";

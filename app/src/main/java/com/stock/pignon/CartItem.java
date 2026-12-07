@@ -15,7 +15,7 @@ public class CartItem {
         this.quantity = quantity;
         this.imageFile = imageFile;
     }
-
+    // Getter
     public String getName() { return name; }
     public int getMinPrice() { return minPrice; }
     public int getMaxPrice() { return maxPrice; }
@@ -23,7 +23,6 @@ public class CartItem {
     public int getTotalMin() { return minPrice * quantity; }
     public int getTotalMax() { return maxPrice * quantity; }
     public String getImageFile() { return imageFile; }
-
     // Setters
     public void setQuantity(int quantity) { this.quantity = quantity; }
 }
